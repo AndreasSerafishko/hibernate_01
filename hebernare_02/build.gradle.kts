@@ -12,36 +12,24 @@ repositories {
 
 dependencies {
     implementation("org.hibernate.orm:hibernate-core:6.4.2.Final")
-    // Пробуем другую версию драйвера
-    implementation("mysql:mysql-connector-java:8.0.33")
+
+    // ❌ БЫЛО (устаревший артефакт):
+    // implementation("mysql:mysql-connector-java:8.0.33")
+
+    // ✅ СТАЛО (актуальный для Java 9+):
+    implementation("com.mysql:mysql-connector-j:8.2.0")
+
     implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
     implementation("org.slf4j:slf4j-simple:2.0.12")
-    
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
+    // ... остальные зависимости
 }
 
 application {
     mainClass = "org.example.Main"
-    // Максимальные флаги для модульной системы
+
+    // ✅ Минимально необходимый набор:
     applicationDefaultJvmArgs = listOf(
-        "--add-opens=java.base/java.lang=ALL-UNNAMED",
-        "--add-opens=java.base/java.util=ALL-UNNAMED",
-        "--add-opens=java.base/java.net=ALL-UNNAMED",
-        "--add-opens=java.sql/java.sql=ALL-UNNAMED",
-        "--add-opens=java.base/java.security=ALL-UNNAMED",
-        "--add-opens=java.base/java.io=ALL-UNNAMED",
-        "--add-opens=java.base/java.nio=ALL-UNNAMED",
-        "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-        "--add-opens=java.management/sun.management=ALL-UNNAMED",
-        "--add-opens=jdk.management/com.sun.management.internal=ALL-UNNAMED",
-        "--add-exports=java.sql/java.sql=ALL-UNNAMED",
-        "--add-exports=java.base/sun.security.util=ALL-UNNAMED",
-        "--add-exports=java.base/sun.security.x509=ALL-UNNAMED",
-        "--add-reads=java.sql=ALL-UNNAMED",
-        "--add-reads=java.base=ALL-UNNAMED",
-        "--add-modules=java.sql",
-        "--enable-native-access=ALL-UNNAMED"
+        "--add-opens=java.sql/java.sql=ALL-UNNAMED"
     )
 }
 

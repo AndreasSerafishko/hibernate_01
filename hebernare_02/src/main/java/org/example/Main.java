@@ -28,23 +28,6 @@ public class Main {
             System.out.println("  - " + d.getClass().getName() + " (loaded by: " + d.getClass().getClassLoader() + ")");
         }
         
-        // Попытка зарегистрировать драйвер вручную
-        try {
-            System.out.println("\n🔧 Attempting manual driver registration...");
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            System.out.println("✅ Driver class loaded successfully");
-            
-            // Создаем драйвер через рефлексию
-            java.sql.Driver driver = (java.sql.Driver) Class.forName("com.mysql.cj.jdbc.Driver")
-                    .getDeclaredConstructor()
-                    .newInstance();
-            DriverManager.registerDriver(driver);
-            System.out.println("✅ Driver registered manually");
-            
-        } catch (Exception e) {
-            System.err.println("❌ Manual driver registration failed: " + e.getMessage());
-            e.printStackTrace();
-        }
         
         SessionFactory factory = null;
         try {
